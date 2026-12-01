@@ -12,9 +12,9 @@
 
 ## Next Steps
 
-### Folder Deletion - [x]
+### Search Bar
 
-Make sure you fetch all of the folders that have it as a parent, and their children too
+Have a AI-powered search bar for surfacing recent activity
 
 ### Folder creations
 

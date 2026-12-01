@@ -58,14 +58,26 @@ export default function DriveContents(props: {
           </div>
         </div>
         <div className="rounded-lg bg-gray-800 shadow-xl">
-          <div className="border-b border-gray-700 px-6 py-4">
-            <div className="grid grid-cols-12 gap-4 text-sm font-medium text-gray-400">
-              <div className="col-span-6">Name</div>
-              <div className="col-span-2">Type</div>
-              <div className="col-span-3">Size</div>
-              <div className="col-span-1"></div>
+          {props.files.length == 0 && props.folders.length == 0 ? (
+            <div className="border-gray-700 px-6 py-4">
+              <div className="grid grid-cols-12 gap-4 text-sm font-medium text-gray-400">
+                <div className="col-span-6">Name</div>
+                <div className="col-span-2">Type</div>
+                <div className="col-span-3">Size</div>
+                <div className="col-span-1"></div>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="border-b border-gray-700 px-6 py-4">
+              <div className="grid grid-cols-12 gap-4 text-sm font-medium text-gray-400">
+                <div className="col-span-6">Name</div>
+                <div className="col-span-2">Type</div>
+                <div className="col-span-3">Size</div>
+                <div className="col-span-1"></div>
+              </div>
+            </div>
+          )}
+
           <ul>
             {props.folders.map((folder, index) => (
               <FolderRow
