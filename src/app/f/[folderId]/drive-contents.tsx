@@ -75,8 +75,13 @@ export default function DriveContents(props: {
                 foldersLength={props.folders.length}
               />
             ))}
-            {props.files.map((file) => (
-              <FileRow key={file.id} file={file} />
+            {props.files.map((file, index) => (
+              <FileRow
+                key={file.id}
+                file={file}
+                index={index}
+                filesLength={props.files.length}
+              />
             ))}
           </ul>
         </div>
