@@ -8,6 +8,7 @@
 - [ ] Make a "file view" page
 - [ ] Toasts!
 - [ ] Gray out a row while it's being deleted
+- [ ] Search bar
 
 ## Next Steps
 

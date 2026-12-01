@@ -67,8 +67,13 @@ export default function DriveContents(props: {
             </div>
           </div>
           <ul>
-            {props.folders.map((folder) => (
-              <FolderRow key={folder.id} folder={folder} />
+            {props.folders.map((folder, index) => (
+              <FolderRow
+                key={folder.id}
+                folder={folder}
+                index={index}
+                foldersLength={props.folders.length}
+              />
             ))}
             {props.files.map((file) => (
               <FileRow key={file.id} file={file} />
@@ -83,6 +88,7 @@ export default function DriveContents(props: {
           input={{
             folderId: props.currentFolderId,
           }}
+          className="pt-2"
         />
       </div>
     </div>
