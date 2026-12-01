@@ -3,12 +3,12 @@
 ## TODO
 
 - [x] Folder Deletion
+- [ ] Search bar
 - [ ] Folder creation
 - [ ] Access control
 - [ ] Make a "file view" page
 - [ ] Toasts!
 - [ ] Gray out a row while it's being deleted
-- [ ] Search bar
 
 ## Next Steps
 

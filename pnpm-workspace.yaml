@@ -4,3 +4,6 @@ allowBuilds:
   esbuild: true
   msgpackr-extract: true
   unrs-resolver: true
+overrides:
+  '@types/react': 19.3.3
+  '@types/react-dom': 19.3.0
