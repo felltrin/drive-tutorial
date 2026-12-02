@@ -81,65 +81,65 @@ export const FolderRow = (props: {
 }) => {
   const { folder, index, foldersLength } = props;
 
-  if (index == foldersLength - 1) {
-    return (
-      <li
-        key={folder.id}
-        className="hover:bg-gray-750 border-gray-700 px-6 py-4"
-      >
-        <div className="grid grid-cols-12 items-center gap-4">
-          <div className="col-span-6 flex items-center">
-            <Link
-              className="flex items-center text-gray-100 hover:text-blue-400"
-              href={`/f/${folder.id}`}
-            >
-              <FolderIcon className="mr-3" size={20} />
-              {folder.name}
-            </Link>
-          </div>
-          <div className="col-span-2 text-gray-400"></div>
-          <div className="col-span-3 text-gray-400"></div>
-          <div className="col-span-1 text-gray-400">
-            <Button
-              variant="ghost"
-              onClick={() => deleteFolder(folder.id)}
-              aria-label="Delete button"
-            >
-              <Trash2Icon size={20} />
-            </Button>
-          </div>
-        </div>
-      </li>
-    );
-  }
-
   return (
-    <li
-      key={folder.id}
-      className="hover:bg-gray-750 border-b border-gray-700 px-6 py-4"
-    >
-      <div className="grid grid-cols-12 items-center gap-4">
-        <div className="col-span-6 flex items-center">
-          <Link
-            className="flex items-center text-gray-100 hover:text-blue-400"
-            href={`/f/${folder.id}`}
-          >
-            <FolderIcon className="mr-3" size={20} />
-            {folder.name}
-          </Link>
-        </div>
-        <div className="col-span-2 text-gray-400"></div>
-        <div className="col-span-3 text-gray-400"></div>
-        <div className="col-span-1 text-gray-400">
-          <Button
-            variant="ghost"
-            onClick={() => deleteFolder(folder.id)}
-            aria-label="Delete button"
-          >
-            <Trash2Icon size={20} />
-          </Button>
-        </div>
-      </div>
-    </li>
+    <>
+      {index == foldersLength - 1 ? (
+        <li
+          key={folder.id}
+          className="hover:bg-gray-750 border-gray-700 px-6 py-4"
+        >
+          <div className="grid grid-cols-12 items-center gap-4">
+            <div className="col-span-6 flex items-center">
+              <Link
+                className="flex items-center text-gray-100 hover:text-blue-400"
+                href={`/f/${folder.id}`}
+              >
+                <FolderIcon className="mr-3" size={20} />
+                {folder.name}
+              </Link>
+            </div>
+            <div className="col-span-2 text-gray-400"></div>
+            <div className="col-span-3 text-gray-400"></div>
+            <div className="col-span-1 text-gray-400">
+              <Button
+                variant="ghost"
+                onClick={() => deleteFolder(folder.id)}
+                aria-label="Delete button"
+              >
+                <Trash2Icon size={20} />
+              </Button>
+            </div>
+          </div>
+        </li>
+      ) : (
+        <li
+          key={folder.id}
+          className="hover:bg-gray-750 border-b border-gray-700 px-6 py-4"
+        >
+          <div className="grid grid-cols-12 items-center gap-4">
+            <div className="col-span-6 flex items-center">
+              <Link
+                className="flex items-center text-gray-100 hover:text-blue-400"
+                href={`/f/${folder.id}`}
+              >
+                <FolderIcon className="mr-3" size={20} />
+                {folder.name}
+              </Link>
+            </div>
+            <div className="col-span-2 text-gray-400"></div>
+            <div className="col-span-3 text-gray-400"></div>
+            <div className="col-span-1 text-gray-400">
+              <Button
+                variant="ghost"
+                onClick={() => deleteFolder(folder.id)}
+                aria-label="Delete button"
+              >
+                <Trash2Icon size={20} />
+              </Button>
+            </div>
+          </div>
+        </li>
+      )}
+    </>
   );
 };
