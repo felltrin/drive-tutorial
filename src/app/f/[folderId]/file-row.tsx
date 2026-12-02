@@ -11,63 +11,66 @@ export const FileRow = (props: {
 }) => {
   const { file, index, filesLength } = props;
 
-  if (index == filesLength - 1) {
-    return (
-      <li key={file.id} className="hover:bg-gray-750 border-gray-700 px-6 py-4">
-        <div className="grid grid-cols-12 items-center gap-4">
-          <div className="col-span-6 flex items-center">
-            <a
-              href={file.url}
-              className="flex items-center text-gray-100 hover:text-blue-400"
-            >
-              <FileIcon className="mr-3" size={20} />
-              {file.name}
-            </a>
-          </div>
-          <div className="col-span-2 text-gray-400">{"file"}</div>
-          <div className="col-span-3 text-gray-400">{file.size}</div>
-          <div className="col-span-1 text-gray-400">
-            <Button
-              variant="ghost"
-              onClick={() => deleteFile(file.id)}
-              aria-label="Delete button"
-            >
-              <Trash2Icon size={20} />
-            </Button>
-          </div>
-        </div>
-      </li>
-    );
-  }
-
   return (
-    <li
-      key={file.id}
-      className="hover:bg-gray-750 border-b border-gray-700 px-6 py-4"
-    >
-      <div className="grid grid-cols-12 items-center gap-4">
-        <div className="col-span-6 flex items-center">
-          <a
-            href={file.url}
-            className="flex items-center text-gray-100 hover:text-blue-400"
-          >
-            <FileIcon className="mr-3" size={20} />
-            {file.name}
-          </a>
-        </div>
-        <div className="col-span-2 text-gray-400">{"file"}</div>
-        <div className="col-span-3 text-gray-400">{file.size}</div>
-        <div className="col-span-1 text-gray-400">
-          <Button
-            variant="ghost"
-            onClick={() => deleteFile(file.id)}
-            aria-label="Delete button"
-          >
-            <Trash2Icon size={20} />
-          </Button>
-        </div>
-      </div>
-    </li>
+    <>
+      {index == filesLength - 1 ? (
+        <li
+          key={file.id}
+          className="hover:bg-gray-750 border-gray-700 px-6 py-4"
+        >
+          <div className="grid grid-cols-12 items-center gap-4">
+            <div className="col-span-6 flex items-center">
+              <a
+                href={file.url}
+                className="flex items-center text-gray-100 hover:text-blue-400"
+              >
+                <FileIcon className="mr-3" size={20} />
+                {file.name}
+              </a>
+            </div>
+            <div className="col-span-2 text-gray-400">{"file"}</div>
+            <div className="col-span-3 text-gray-400">{file.size}</div>
+            <div className="col-span-1 text-gray-400">
+              <Button
+                variant="ghost"
+                onClick={() => deleteFile(file.id)}
+                aria-label="Delete button"
+              >
+                <Trash2Icon size={20} />
+              </Button>
+            </div>
+          </div>
+        </li>
+      ) : (
+        <li
+          key={file.id}
+          className="hover:bg-gray-750 border-b border-gray-700 px-6 py-4"
+        >
+          <div className="grid grid-cols-12 items-center gap-4">
+            <div className="col-span-6 flex items-center">
+              <a
+                href={file.url}
+                className="flex items-center text-gray-100 hover:text-blue-400"
+              >
+                <FileIcon className="mr-3" size={20} />
+                {file.name}
+              </a>
+            </div>
+            <div className="col-span-2 text-gray-400">{"file"}</div>
+            <div className="col-span-3 text-gray-400">{file.size}</div>
+            <div className="col-span-1 text-gray-400">
+              <Button
+                variant="ghost"
+                onClick={() => deleteFile(file.id)}
+                aria-label="Delete button"
+              >
+                <Trash2Icon size={20} />
+              </Button>
+            </div>
+          </div>
+        </li>
+      )}
+    </>
   );
 };
 
