@@ -14,7 +14,7 @@
 
 ### Search Bar
 
-Have a AI-powered search bar for surfacing recent activity
+Have an AI-powered search bar for surfacing recent activity
 
 ### Folder creations
 
