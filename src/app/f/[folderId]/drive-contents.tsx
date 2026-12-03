@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, SearchSparkles } from "lucide-react";
 import { FileRow, FolderRow } from "./file-row";
 import type { files_table, folders_table } from "~/server/db/schema";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import {
 } from "@clerk/nextjs";
 import { UploadButton } from "~/components/uploadthing";
 import { useRouter } from "next/navigation";
+import { Input } from "~/components/ui/input";
 
 export default function DriveContents(props: {
   files: (typeof files_table.$inferSelect)[];
@@ -26,6 +27,12 @@ export default function DriveContents(props: {
   return (
     <div className="min-h-screen bg-gray-900 p-8 text-gray-100">
       <div className="mx-auto max-w-6xl">
+        {/* Search Bar */}
+        <div className="relative">
+          <SearchSparkles className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+          <Input placeholder="Get answers from Drive" className="pl-9" />
+        </div>
+
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center">
             <Link href="/f/1" className="mr-2 text-gray-300 hover:text-white">
